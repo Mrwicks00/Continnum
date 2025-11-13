@@ -1,0 +1,145 @@
+export const ContinuumFactoryABI = [
+  {
+    type: "function",
+    name: "allStreams",
+    inputs: [{ name: "", type: "uint256", internalType: "uint256" }],
+    outputs: [{ name: "", type: "address", internalType: "address" }],
+    stateMutability: "view",
+  },
+  {
+    type: "function",
+    name: "createStream",
+    inputs: [
+      { name: "recipient", type: "address", internalType: "address" },
+      { name: "token", type: "address", internalType: "address" },
+      { name: "flowRate", type: "uint256", internalType: "uint256" },
+    ],
+    outputs: [{ name: "stream", type: "address", internalType: "address" }],
+    stateMutability: "nonpayable",
+  },
+  {
+    type: "function",
+    name: "createStreamWithDeposit",
+    inputs: [
+      { name: "recipient", type: "address", internalType: "address" },
+      { name: "token", type: "address", internalType: "address" },
+      { name: "flowRate", type: "uint256", internalType: "uint256" },
+      { name: "depositAmount", type: "uint256", internalType: "uint256" },
+    ],
+    outputs: [{ name: "stream", type: "address", internalType: "address" }],
+    stateMutability: "nonpayable",
+  },
+  {
+    type: "function",
+    name: "getAllStreams",
+    inputs: [],
+    outputs: [{ name: "", type: "address[]", internalType: "address[]" }],
+    stateMutability: "view",
+  },
+  {
+    type: "function",
+    name: "getStreamCount",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256", internalType: "uint256" }],
+    stateMutability: "view",
+  },
+  {
+    type: "function",
+    name: "getStreamsByRecipient",
+    inputs: [{ name: "recipient", type: "address", internalType: "address" }],
+    outputs: [
+      { name: "streams", type: "address[]", internalType: "address[]" },
+    ],
+    stateMutability: "view",
+  },
+  {
+    type: "function",
+    name: "getStreamsBySender",
+    inputs: [{ name: "sender", type: "address", internalType: "address" }],
+    outputs: [
+      { name: "streams", type: "address[]", internalType: "address[]" },
+    ],
+    stateMutability: "view",
+  },
+  {
+    type: "function",
+    name: "getStreamsByUser",
+    inputs: [{ name: "user", type: "address", internalType: "address" }],
+    outputs: [{ name: "", type: "address[]", internalType: "address[]" }],
+    stateMutability: "view",
+  },
+  {
+    type: "function",
+    name: "streamCount",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256", internalType: "uint256" }],
+    stateMutability: "view",
+  },
+  {
+    type: "function",
+    name: "userStreams",
+    inputs: [
+      { name: "", type: "address", internalType: "address" },
+      { name: "", type: "uint256", internalType: "uint256" },
+    ],
+    outputs: [{ name: "", type: "address", internalType: "address" }],
+    stateMutability: "view",
+  },
+  {
+    type: "event",
+    name: "StreamDeployed",
+    inputs: [
+      {
+        name: "stream",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "sender",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "recipient",
+        type: "address",
+        indexed: true,
+        internalType: "address",
+      },
+      {
+        name: "token",
+        type: "address",
+        indexed: false,
+        internalType: "address",
+      },
+      {
+        name: "flowRate",
+        type: "uint256",
+        indexed: false,
+        internalType: "uint256",
+      },
+    ],
+    anonymous: false,
+  },
+  {
+    type: "error",
+    name: "DeploymentFailed",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "InvalidFlowRate",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "InvalidRecipient",
+    inputs: [],
+  },
+  {
+    type: "error",
+    name: "InvalidToken",
+    inputs: [],
+  },
+] as const;
